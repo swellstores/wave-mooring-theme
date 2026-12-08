@@ -18,6 +18,6 @@ It is classic and warm, and it fits any kind of store that wants to feel welcomi
 
 **Edit it in Wave.** Click any section or line of text to change it, and move, hide or add sections. Or ask Wave's AI agent in plain words; when Mooring has no section for what you want, it writes one in its style. Grids, categories, menus and the blog read your Swell data, so new products appear on their own.
 
-**Free.** Mooring costs nothing to install, customize or publish.
+**Free.** Mooring costs nothing and is open source under the MIT license.
 
 **Good to know.** Give your categories images: the shelf and category pages use them. Sections that need your words (the shop note and the promises) stay hidden until you fill them. Mooring is a general theme, so it has no lookbook, mega menu or sections made for one kind of store. There is no photo zoom, quick view or sticky add-to-cart bar, and the header has a search button rather than a search box. Star ratings appear only with a reviews app installed.
