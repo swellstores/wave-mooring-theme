@@ -6,9 +6,9 @@ import { Container, Image, sectionColours } from 'ui-kit';
 export const schema = {
   label: 'Shop note',
   fields: [
-    { id: 'opening', type: 'text', label: 'Opening line (in italics)' },
+    { id: 'opening', type: 'text', label: 'Opening line', help: 'Shown in italics.' },
     { id: 'heading', type: 'text', label: 'Heading' },
-    { id: 'letter', type: 'textarea', label: 'Letter (a blank line starts a new paragraph)' },
+    { id: 'letter', type: 'textarea', label: 'Letter', help: 'A blank line starts a new paragraph.' },
     { id: 'sign_off', type: 'text', label: 'Sign-off' },
     { id: 'more_label', type: 'text', label: 'Link label' },
     { id: 'more_link', type: 'url', label: 'Link' },

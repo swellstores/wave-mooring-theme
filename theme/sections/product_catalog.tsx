@@ -11,7 +11,7 @@ import { ActiveFilters, Container, FilterForm, Icon, Pagination, pricesHiddenFor
 export const schema = {
   label: 'Category products',
   fields: [
-    { id: 'collection', type: 'collection', label: 'Category (for its subcategory links)', default: 'current' },
+    { id: 'collection', type: 'collection', label: 'Category', help: 'Used for its subcategory links.', default: 'current' },
     { id: 'products', type: 'product_list', label: 'Products', max: 36, filters: true, default: { from: 'collection', collection: 'current', limit: 24 } },
     { id: 'sidebar', type: 'select', label: 'Sidebar', options: ['left', 'hide'], default: 'left' },
     { id: 'show_count', type: 'select', label: 'Product count', options: ['show', 'hide'], default: 'show' },
