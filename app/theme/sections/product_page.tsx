@@ -74,6 +74,7 @@ export const styles = `
 & .pp-card .uk-product-rows summary { font-family: var(--uk-font-heading); font-weight: 400; letter-spacing: .04em; color: var(--uk-color-heading); }
 & .pp-noqty [data-block-type="product_quantity"] { display: none; }
 @media (max-width: 900px) { & .pp-gallery { grid-template-columns: minmax(0, 1fr); } & .pp-gallery > .pp-mat { order: -1; } & .pp-thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); } }
+@media (min-width: 901px) { & .pp-thumbs { max-height: calc(100vh - var(--uk-header-sticky, 0px) - 48px); overflow-y: auto; scrollbar-width: thin; } }
 @media (min-width: 901px) { & .pp-sticky { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
 `;
 

@@ -104,7 +104,7 @@ export default function ProductCatalog(p: Props) {
                       {chosen ? `${t('filter.button')} (${chosen})` : t('filter.button')}
                       <Icon name="chevron" size={18} />
                     </summary>
-                    <div style={{ maxWidth: 560 }}><FilterForm list={list} labels={labels} anchor={anchor} active={false} /></div>
+                    <FilterForm list={list} labels={labels} anchor={anchor} active={false} />
                   </details>
                   <ActiveFilters list={list} labels={{ remove: labels.remove }} anchor={anchor} />
                 </div>

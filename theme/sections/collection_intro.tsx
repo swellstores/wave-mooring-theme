@@ -1,5 +1,5 @@
 import type { CollectionData, Translate } from 'ui-kit';
-import { Breadcrumbs, Container, Image } from 'ui-kit';
+import { Breadcrumbs, Container, Image, RichText } from 'ui-kit';
 
 // A category page's title piece, centered like a book's title page: the trail (Home › its parent › it), the category's
 // name between two hairlines with a small diamond, its description, and its subcategories as a line of text links
@@ -20,9 +20,12 @@ export const schema = {
 type Props = { t: Translate; collection?: CollectionData | null; heading?: string; description?: string; image?: string; show_children?: string };
 
 export const styles = `
-& .ci-title { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 28px); margin: 0; }
+& .ci-title { display: flex; justify-self: stretch; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 28px); margin: 0; }
 & .ci-title::before, & .ci-title::after { content: ""; flex: 0 1 120px; height: 1px; background: var(--uk-color-line-strong); }
 & h1 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-xl); line-height: 1.15; color: var(--uk-color-heading); text-wrap: balance; }
+& .ci-text { max-width: 62ch; font-size: var(--uk-text-lg); color: var(--uk-color-text-muted); }
+& .ci-text .uk-text { font-size: inherit; }
+& .ci-text :is(ul, ol, table, blockquote) { text-align: start; }
 & .ci-kids { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; margin: 0; padding: 0; list-style: none; }
 & .ci-kids li + li::before { content: "·"; padding: 0 14px; color: var(--uk-color-highlight); }
 & .ci-kids a { font-style: italic; color: var(--uk-color-ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -33,7 +36,7 @@ export const styles = `
 export default function CollectionIntro({ t, collection, heading, description, image, show_children }: Props) {
   const c = collection && typeof collection === 'object' ? collection : null;
   const title = c ? c.name : heading;
-  const text = c ? (Array.isArray(c.description) ? c.description.map((b) => b.text).filter(Boolean) : []) : description ? [description] : [];
+  const text = c ? (Array.isArray(c.description) ? c.description : []) : description ? [{ kind: 'p' as const, text: description }] : [];
   const photo = c && image !== 'hide' ? c.image : null;
   const kids = c && show_children !== 'hide' && Array.isArray(c.children) ? c.children : [];
   if (!title && !text.length) return null;
@@ -50,7 +53,7 @@ export default function CollectionIntro({ t, collection, heading, description, i
         <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--uk-space-4)', maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
           {c ? <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, c.parent, { name: c.name, url: c.url }]} label={t('navigation.breadcrumb')} /> : null}
           {title ? <div className="ci-title"><h1>{title}</h1></div> : null}
-          {text.map((x, i) => <p key={i} style={{ margin: 0, maxWidth: '62ch', fontSize: 'var(--uk-text-lg)', color: 'var(--uk-color-text-muted)' }}>{x}</p>)}
+          {text.length ? <div className="ci-text"><RichText value={text} /></div> : null}
           {kids.length ? (
             <nav aria-label={t('collection.subcategories') || undefined}>
               <ul className="ci-kids">{kids.map((k) => <li key={k.slug}><a href={k.url}>{k.name}</a></li>)}</ul>

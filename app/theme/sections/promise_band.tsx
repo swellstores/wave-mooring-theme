@@ -31,15 +31,15 @@ export const styles = `
 & .pb--deep { background: var(--uk-color-accent-strong); color: var(--uk-color-on-accent); --pb-line: var(--uk-color-on-accent-muted); --pb-soft: var(--uk-color-on-accent-muted); }
 & .pb--parchment { background: var(--uk-color-muted-bg); color: var(--uk-color-ink); --pb-line: var(--uk-color-line-strong); --pb-soft: var(--uk-color-text-muted); }
 & .pb ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 0; padding: 0; list-style: none; }
-& .pb li, & .pb li > a { display: grid; justify-items: center; gap: 8px; text-align: center; }
+& .pb li, & .pb li > a { display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
 & .pb li { padding: 8px clamp(16px, 3vw, 36px); }
-& .pb li + li { border-left: 1px solid var(--pb-line); }
+& .pb li + li { border-inline-start: 1px solid var(--pb-line); }
 & .pb li > a { color: inherit; text-decoration: none; }
 & .pb li > a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 & .pb-icon { display: inline-grid; color: var(--pb-soft); }
 & .pb strong { display: block; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-sm); line-height: 1.3; }
 & .pb small { display: block; font-size: var(--uk-text-sm); font-style: italic; color: var(--pb-soft); }
-@media (max-width: 760px) { & .pb li + li { border-left: 0; border-top: 1px solid var(--pb-line); padding-top: 20px; margin-top: 12px; } }
+@media (max-width: 760px) { & .pb li + li { border-inline-start: 0; border-top: 1px solid var(--pb-line); padding-top: 20px; margin-top: 12px; } }
 `;
 
 export default function PromiseBand(p: Props) {

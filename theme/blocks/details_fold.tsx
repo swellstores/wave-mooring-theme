@@ -17,7 +17,7 @@ export default function DetailsFold({ t, section }: Props) {
       <dl style={{ display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr)', gap: '8px 20px' }}>
         {attributes.map((a) => [
           <dt key={`${a.id}-n`} style={{ fontStyle: 'italic' }}>{a.name}</dt>,
-          <dd key={`${a.id}-v`} style={{ margin: 0, color: 'var(--uk-color-ink)' }}>{a.values.join(', ')}</dd>,
+          <dd key={`${a.id}-v`} style={{ margin: 0, color: 'var(--uk-color-ink)' }}><bdi>{a.values.join(', ')}</bdi></dd>,
         ])}
       </dl>
     </details>

@@ -3,6 +3,7 @@ import { Container, Image, sectionColours } from 'ui-kit';
 // A note from the shop, set like a letter: an italic opening line, a heading, paragraphs with a large first letter,
 // a sign-off after a brass dash and a link to read more, beside a framed photo or, without one, centered on a cream
 // sheet. Everything here is the merchant's; nothing without words. On a phone the photo comes first.
+// Arabic, Persian and Urdu join their letters, so there the first one stays with its word at the text's own size.
 export const schema = {
   label: 'Shop note',
   fields: [
@@ -39,7 +40,7 @@ export const styles = `
 & .sn-letter h2 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-lg); line-height: 1.2; color: var(--uk-color-heading); text-wrap: balance; }
 & .sn-body { display: grid; gap: var(--uk-space-3); }
 & .sn-body p { margin: 0; font-size: var(--uk-text-lg); line-height: 1.75; color: var(--uk-color-text-muted); }
-& .sn-cap > p:first-child::first-letter { float: left; margin: 5px 10px 0 0; font-family: var(--uk-font-heading); font-size: 3.1em; line-height: .82; color: var(--uk-color-accent-text, var(--uk-color-accent)); }
+& .sn-cap:not(:lang(ar)):not(:lang(fa)):not(:lang(ur)):not(:lang(ps)):not(:lang(ckb)):not(:lang(sd)):not(:lang(ug)) > p:first-child::first-letter { float: left; float: inline-start; margin: 5px 0 0; margin-inline-end: 10px; font-family: var(--uk-font-heading); font-size: 3.1em; line-height: .82; color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .sn-sign { display: flex; align-items: center; gap: 12px; margin: var(--uk-space-2) 0 0; font-family: var(--uk-font-heading); font-style: italic; font-size: var(--uk-heading-sm); color: var(--uk-color-heading); }
 & .sn-sign::before { content: ""; width: 32px; height: 1px; background: var(--uk-color-highlight); }
 @media (min-width: 901px) {

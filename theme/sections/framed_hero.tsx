@@ -42,8 +42,8 @@ export const styles = `
 & .fh-frame { position: relative; padding: clamp(10px, 1.6vw, 18px); background: var(--uk-color-surface); border: 1px solid var(--uk-color-line-strong); }
 & .fh-frame::after { content: ""; position: absolute; inset: clamp(4px, .7vw, 8px); border: 1px solid var(--uk-color-line); pointer-events: none; }
 & .fh-corner { position: absolute; width: 40px; height: 40px; border: 0 solid var(--uk-color-highlight); pointer-events: none; }
-& .fh-corner--top { top: -9px; left: -9px; border-top-width: 2px; border-left-width: 2px; }
-& .fh-corner--end { bottom: -9px; right: -9px; border-bottom-width: 2px; border-right-width: 2px; }
+& .fh-corner--top { top: -9px; inset-inline-start: -9px; border-top-width: 2px; border-inline-start-width: 2px; }
+& .fh-corner--end { bottom: -9px; inset-inline-end: -9px; border-bottom-width: 2px; border-inline-end-width: 2px; }
 & .fh-words { display: grid; gap: var(--uk-space-5); max-width: 560px; }
 & .fh-kicker { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--uk-font-accent, var(--uk-font-heading)); font-size: var(--uk-text-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 & .fh-kicker::before, & .fh-kicker::after { content: ""; width: 44px; height: 1px; background: var(--uk-color-highlight); }
