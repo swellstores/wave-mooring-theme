@@ -32,20 +32,20 @@ type Props = {
 export const styles = `
 & .sn { padding-block: var(--uk-section-md); }
 & .sn--parchment { background: var(--uk-color-muted-bg); }
-& .sn-row { display: grid; gap: 32px; align-items: center; }
+& .sn-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
 & .sn-photo { padding: 10px; background: var(--uk-color-surface); border: 1px solid var(--uk-color-line-strong); }
-& .sn-letter { display: grid; gap: var(--uk-space-4); max-width: 560px; }
+& .sn-letter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-4); max-width: 560px; overflow-wrap: anywhere; }
 & .sn-sheet { max-width: 720px; margin: 0 auto; padding: clamp(28px, 5vw, 64px); background: var(--uk-color-surface); border: 1px solid var(--uk-color-line); }
 & .sn-open { margin: 0; font-style: italic; color: var(--uk-color-text-muted); }
 & .sn-letter h2 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-lg); line-height: 1.2; color: var(--uk-color-heading); text-wrap: balance; }
-& .sn-body { display: grid; gap: var(--uk-space-3); }
+& .sn-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-3); }
 & .sn-body p { margin: 0; font-size: var(--uk-text-lg); line-height: 1.75; color: var(--uk-color-text-muted); }
 & .sn-cap:not(:lang(ar)):not(:lang(fa)):not(:lang(ur)):not(:lang(ps)):not(:lang(ckb)):not(:lang(sd)):not(:lang(ug)) > p:first-child::first-letter { float: left; float: inline-start; margin: 5px 0 0; margin-inline-end: 10px; font-family: var(--uk-font-heading); font-size: 3.1em; line-height: .82; color: var(--uk-color-accent-text, var(--uk-color-accent)); }
 & .sn-sign { display: flex; align-items: center; gap: 12px; margin: var(--uk-space-2) 0 0; font-family: var(--uk-font-heading); font-style: italic; font-size: var(--uk-heading-sm); color: var(--uk-color-heading); }
 & .sn-sign::before { content: ""; width: 32px; height: 1px; background: var(--uk-color-highlight); }
 @media (min-width: 901px) {
-  & .sn-row { grid-template-columns: .9fr 1fr; gap: clamp(48px, 6vw, 88px); }
-  & .sn-row--end { grid-template-columns: 1fr .9fr; }
+  & .sn-row { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 88px); }
+  & .sn-row--end { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   & .sn-row--end .sn-photo { order: 2; }
 }
 `;

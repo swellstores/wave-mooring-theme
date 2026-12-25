@@ -37,14 +37,14 @@ type Props = {
 export const styles = `
 & .fh { padding-block: clamp(32px, 6vw, 88px); }
 & .fh--parchment { background: var(--uk-color-muted-bg); }
-& .fh-row { display: grid; gap: 36px; align-items: center; }
+& .fh-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
 & .fh-pic { padding: 9px; }
 & .fh-frame { position: relative; padding: clamp(10px, 1.6vw, 18px); background: var(--uk-color-surface); border: 1px solid var(--uk-color-line-strong); }
 & .fh-frame::after { content: ""; position: absolute; inset: clamp(4px, .7vw, 8px); border: 1px solid var(--uk-color-line); pointer-events: none; }
 & .fh-corner { position: absolute; width: 40px; height: 40px; border: 0 solid var(--uk-color-highlight); pointer-events: none; }
 & .fh-corner--top { top: -9px; inset-inline-start: -9px; border-top-width: 2px; border-inline-start-width: 2px; }
 & .fh-corner--end { bottom: -9px; inset-inline-end: -9px; border-bottom-width: 2px; border-inline-end-width: 2px; }
-& .fh-words { display: grid; gap: var(--uk-space-5); max-width: 560px; }
+& .fh-words { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--uk-space-5); max-width: 560px; overflow-wrap: anywhere; }
 & .fh-kicker { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--uk-font-accent, var(--uk-font-heading)); font-size: var(--uk-text-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 & .fh-kicker::before, & .fh-kicker::after { content: ""; width: 44px; height: 1px; background: var(--uk-color-highlight); }
 & h1 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.12; letter-spacing: -.01em; color: var(--uk-color-heading); text-wrap: balance; }
@@ -53,8 +53,8 @@ export const styles = `
 & .fh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--uk-space-4) var(--uk-space-5); margin-top: var(--uk-space-2); }
 & .fh-aside { margin: 0; font-style: italic; font-size: var(--uk-text-sm); color: var(--uk-color-text-muted); }
 @media (min-width: 901px) {
-  & .fh-row { grid-template-columns: 1.05fr 1fr; gap: clamp(48px, 6vw, 96px); }
-  & .fh-row--end { grid-template-columns: 1fr 1.05fr; }
+  & .fh-row { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); }
+  & .fh-row--end { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
   & .fh-row--end .fh-pic { order: 2; }
   & .fh-corner { width: 56px; height: 56px; }
 }
@@ -74,7 +74,7 @@ export default function FramedHero(p: Props) {
   const words = (
     <div className="fh-words">
       {p.kicker ? <p className="fh-kicker">{p.kicker}</p> : null}
-      {heading ? <h1>{heading.split('\n').map((line, n) => <span key={n}>{n > 0 ? <br /> : null}{marked(line)}</span>)}</h1> : null}
+      {heading ? <h1 style={{ fontSize: heading.split(/\s+/).some((w) => w.length > 12) ? 'clamp(34px, 3.7vw, 48px)' : undefined }}>{heading.split('\n').map((line, n) => <span key={n}>{n > 0 ? <br /> : null}{marked(line)}</span>)}</h1> : null}
       {text ? <p className="fh-text">{text}</p> : null}
       {p.cta_label || p.more_label ? (
         <div className="fh-actions">

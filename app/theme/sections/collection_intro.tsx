@@ -22,7 +22,7 @@ type Props = { t: Translate; collection?: CollectionData | null; heading?: strin
 export const styles = `
 & .ci-title { display: flex; justify-self: stretch; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 28px); margin: 0; }
 & .ci-title::before, & .ci-title::after { content: ""; flex: 0 1 120px; height: 1px; background: var(--uk-color-line-strong); }
-& h1 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-xl); line-height: 1.15; color: var(--uk-color-heading); text-wrap: balance; }
+& h1 { max-width: 100%; margin: 0; overflow-wrap: break-word; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-xl); line-height: 1.15; color: var(--uk-color-heading); text-wrap: balance; }
 & .ci-text { max-width: 62ch; font-size: var(--uk-text-lg); color: var(--uk-color-text-muted); }
 & .ci-text .uk-text { font-size: inherit; }
 & .ci-text :is(ul, ol, table, blockquote) { text-align: start; }

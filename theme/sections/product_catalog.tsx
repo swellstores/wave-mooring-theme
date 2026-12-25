@@ -40,7 +40,7 @@ export const styles = `
   & .pc-layout--side .pc-side { display: block; position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); align-self: start; }
   & .pc-layout--side .pc-fold { display: none; }
 }
-@media (max-width: 560px) { & .pc-card { padding: 5px 5px 10px; } }
+@media (max-width: 560px) { & .pc-card { padding: 5px 5px 10px; } & .pc-gap { display: none; } }
 `;
 
 export default function ProductCatalog(p: Props) {
@@ -82,9 +82,9 @@ export default function ProductCatalog(p: Props) {
               </aside>
             ) : null}
             <div>
-              {main ? (
+              {main && (countText || p.show_sort !== 'hide') ? (
                 <div className="pc-bar">
-                  {countText ? <p style={{ margin: 0, fontStyle: 'italic', color: 'var(--uk-color-text-muted)' }}>{countText}</p> : <span />}
+                  {countText ? <p style={{ margin: 0, fontStyle: 'italic', color: 'var(--uk-color-text-muted)' }}>{countText}</p> : <span className="pc-gap" />}
                   {p.show_sort !== 'hide' ? (
                     <SortSelect
                       list={list}

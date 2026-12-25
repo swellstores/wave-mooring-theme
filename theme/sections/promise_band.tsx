@@ -2,7 +2,7 @@ import type { IconName } from 'ui-kit';
 import { Container, Icon, sectionColours } from 'ui-kit';
 
 // A band in the theme's deep accent color (or parchment) holding up to four short notes from the shop side by side,
-// divided by thin rules: an icon, a line in the heading face and a smaller italic line, each optionally a link. The
+// divided by thin rules (four of them two by two on a tablet, one under the other on a phone): an icon, a line in the heading face and a smaller italic line, each optionally a link. The
 // merchant's own words; put no promise here the store doesn't keep. Nothing without a note.
 export const schema = {
   label: 'Shop promises',
@@ -32,14 +32,15 @@ export const styles = `
 & .pb--parchment { background: var(--uk-color-muted-bg); color: var(--uk-color-ink); --pb-line: var(--uk-color-line-strong); --pb-soft: var(--uk-color-text-muted); }
 & .pb ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 0; padding: 0; list-style: none; }
 & .pb li, & .pb li > a { display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; }
-& .pb li { padding: 8px clamp(16px, 3vw, 36px); }
+& .pb li { padding: 8px clamp(16px, 3vw, 36px); overflow-wrap: anywhere; }
 & .pb li + li { border-inline-start: 1px solid var(--pb-line); }
 & .pb li > a { color: inherit; text-decoration: none; }
 & .pb li > a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 & .pb-icon { display: inline-grid; color: var(--pb-soft); }
 & .pb strong { display: block; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-sm); line-height: 1.3; }
 & .pb small { display: block; font-size: var(--uk-text-sm); font-style: italic; color: var(--pb-soft); }
-@media (max-width: 760px) { & .pb li + li { border-inline-start: 0; border-top: 1px solid var(--pb-line); padding-top: 20px; margin-top: 12px; } }
+@media (min-width: 761px) and (max-width: 1000px) { & .pb ul.pb-four { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--uk-space-6); } & .pb-four li:nth-child(odd) { border-inline-start: 0; } }
+@media (max-width: 760px) { & .pb ul { grid-template-columns: minmax(0, 1fr); } & .pb li + li { border-inline-start: 0; border-top: 1px solid var(--pb-line); padding-top: 20px; margin-top: 12px; } }
 `;
 
 export default function PromiseBand(p: Props) {
@@ -49,7 +50,7 @@ export default function PromiseBand(p: Props) {
   return (
     <section className={deep ? 'pb pb--deep uk-tone--accent' : 'pb pb--parchment'} style={{ ...sectionColours(p, deep ? 'accent' : 'page') }}>
       <Container>
-        <ul>
+        <ul className={notes.length === 4 ? 'pb-four' : undefined}>
           {notes.map((x, n) => {
             const inner = [
               <span key="i" className="pb-icon" aria-hidden="true"><Icon name={x.symbol ?? 'check'} size={22} /></span>,

@@ -30,7 +30,8 @@ type Props = {
 export const styles = `
 & .fp { padding-block: var(--uk-section-md); }
 & .fp--parchment { background: var(--uk-color-muted-bg); }
-& .fp-top { display: grid; justify-items: center; gap: 10px; margin-bottom: var(--uk-space-7); text-align: center; }
+& .fp-top { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; margin-bottom: var(--uk-space-7); text-align: center; }
+& .fp-kicker, & .fp-top h2 { max-width: 100%; overflow-wrap: break-word; }
 & .fp-kicker { margin: 0; font-style: italic; color: var(--uk-color-text-muted); }
 & .fp-top h2 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-lg); line-height: 1.2; color: var(--uk-color-heading); }
 & .fp-rule { display: flex; align-items: center; gap: 14px; width: min(100%, 520px); color: var(--uk-color-highlight); }

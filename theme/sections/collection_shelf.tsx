@@ -2,7 +2,8 @@ import type { CollectionData } from 'ui-kit';
 import { Container, Icon, Image, sectionColours } from 'ui-kit';
 
 // The store's categories as framed pictures on a shelf: each category's own image in an arch-topped (or square)
-// frame with its name under it in the heading face. The categories come from the store (its top categories, or the
+// frame with its name under it in the heading face, up to four side by side (two on a phone), a last row short of them
+// centered. The categories come from the store (its top categories, or the
 // merchant's picks); one without an image shows a plain tile with a bag. Nothing without categories.
 export const schema = {
   label: 'Category shelf',
@@ -29,16 +30,18 @@ export const styles = `
 & .cs { padding-block: var(--uk-section-md); }
 & .cs--parchment { background: var(--uk-color-muted-bg); }
 & .cs-top { max-width: 640px; margin: 0 auto var(--uk-space-7); text-align: center; }
-& .cs-top h2 { margin: 0; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-lg); line-height: 1.2; color: var(--uk-color-heading); }
+& .cs-top h2 { margin: 0; overflow-wrap: anywhere; font-family: var(--uk-font-heading); font-weight: 400; font-size: var(--uk-heading-lg); line-height: 1.2; color: var(--uk-color-heading); }
 & .cs-top p { margin: var(--uk-space-3) 0 0; color: var(--uk-color-text-muted); }
-& .cs-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 250px)); justify-content: center; gap: clamp(16px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
-& .cs-list a { display: grid; gap: 14px; justify-items: center; text-align: center; color: inherit; text-decoration: none; }
+& .cs-list { --cs-gap: clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--cs-gap); margin: 0; padding: 0; list-style: none; }
+& .cs-list li { width: min(250px, calc((100% - 3 * var(--cs-gap)) / 4 - .1px)); }
+@media (min-width: 561px) { & .cs-list:not(:has(> :nth-child(4))) li { width: min(250px, calc((100% - 2 * var(--cs-gap)) / 3 - .1px)); } }
+& .cs-list a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: center; text-align: center; color: inherit; text-decoration: none; }
 & .cs-mat { width: 100%; padding: 8px; background: var(--uk-color-surface); border: 1px solid var(--uk-color-line-strong); }
 & .cs-arch .cs-mat, & .cs-arch .uk-media { border-radius: 999px 999px 0 0; }
-& .cs-name { font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); line-height: 1.25; color: var(--uk-color-heading); }
+& .cs-name { max-width: 100%; overflow-wrap: break-word; font-family: var(--uk-font-heading); font-size: var(--uk-heading-sm); line-height: 1.25; color: var(--uk-color-heading); }
 & .cs-list a:hover .cs-name { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 & .cs-more { margin: var(--uk-space-7) 0 0; text-align: center; }
-@media (max-width: 560px) { & .cs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cs-mat { padding: 5px; } }
+@media (max-width: 560px) { & .cs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cs-list li { width: auto; } & .cs-mat { padding: 5px; } }
 `;
 
 export default function CollectionShelf(p: Props) {
